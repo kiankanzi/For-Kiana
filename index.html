@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>For Her</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="petals"></canvas>
+
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">a small corner to relax, just for</p>
+    <h1 class="her-name" id="herName">Her Name</h1>
+    <p class="hero-sub">made with love</p>
+  </header>
+
+  <nav class="cards" id="cardNav">
+    <button class="card" data-target="entertain">
+      <span class="card-icon">✧</span>
+      <span class="card-title">Entertain Me</span>
+      <span class="card-desc">a little something for a bored moment</span>
+    </button>
+    <button class="card" data-target="videos">
+      <span class="card-icon">▷</span>
+      <span class="card-title">Video Suggestions</span>
+      <span class="card-desc">things picked out for you to watch</span>
+    </button>
+    <button class="card" data-target="memories">
+      <span class="card-icon">✦</span>
+      <span class="card-title">Memories</span>
+      <span class="card-desc">a gallery, still being filled</span>
+    </button>
+  </nav>
+
+  <section class="panel" id="entertain" hidden>
+    <button class="back">← back</button>
+    <h2>Entertain Me</h2>
+    <div class="fact-card">
+      <p class="fact-text" id="factText">Loading a fact...</p>
+    </div>
+    <button class="action-btn" id="newFactBtn">Give me another</button>
+  </section>
+
+  <section class="panel" id="videos" hidden>
+    <button class="back">← back</button>
+    <h2>Video Suggestions</h2>
+    <p class="panel-sub">a playlist picked out for you</p>
+    <div class="video-frame">
+      <iframe id="playlistFrame"
+        src=""
+        title="Video playlist"
+        frameborder="0"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="panel" id="memories" hidden>
+    <button class="back">← back</button>
+    <h2>Memories</h2>
+    <p class="panel-sub" id="memoriesSub">a gallery, still being filled</p>
+    <div class="gallery" id="gallery"></div>
+    <div class="construction" id="constructionNotice" hidden>
+      <span class="construction-icon">✎</span>
+      <p>still under construction — check back soon</p>
+    </div>
+  </section>
+
+  <section class="note-section">
+    <h2 class="note-heading">Note of the Day</h2>
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">♥</div>
+      <div class="envelope-front"></div>
+    </div>
+    <p class="envelope-hint" id="envelopeHint">tap to open</p>
+    <div class="letter" id="letter" hidden>
+      <p class="letter-text" id="letterText"></p>
+      <button class="action-btn small" id="closeLetterBtn">close</button>
+    </div>
+  </section>
+
+  <section class="music-section">
+    <h2 class="music-heading">Music of the Day</h2>
+    <div class="player-card" id="playerCard">
+      <div class="vinyl" id="vinyl">
+        <div class="vinyl-hole"></div>
+      </div>
+      <div class="player-info">
+        <p class="track-title" id="trackTitle">Song title</p>
+        <p class="track-caption" id="trackCaption"></p>
+        <div class="player-controls">
+          <button class="play-btn" id="playBtn" aria-label="Play">▶</button>
+          <input type="range" class="seek" id="seek" min="0" max="100" value="0">
+          <span class="time" id="timeDisplay">0:00 / 0:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="construction" id="noSongNotice" hidden>
+      <span class="construction-icon">♫</span>
+      <p>no song added yet — check back soon</p>
+    </div>
+    <audio id="audioEl" preload="metadata"></audio>
+  </section>
+
+  <footer class="site-footer">
+    <p>made for you, always</p>
+  </footer>
+
+</main>
+
+<script src="data/facts.js"></script>
+<script src="data/playlist.js"></script>
+<script src="data/images.js"></script>
+<script src="data/note.js"></script>
+<script src="data/music.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
